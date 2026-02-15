@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DronesTaxi | Global Urban Air Mobility</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:#0a0f1c;color:white;overflow-x:hidden;}
+html{scroll-behavior:smooth;}
+header{position:fixed;width:100%;padding:20px 8%;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.4);backdrop-filter:blur(10px);z-index:1000;}
+.logo{font-size:24px;font-weight:800;color:#00e0ff;}
+nav a{color:white;text-decoration:none;margin-left:30px;font-weight:500;transition:0.3s;}
+nav a:hover{color:#00e0ff;}
+.hero{height:100vh;background:linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),url('https://images.unsplash.com/photo-1508615070457-7baeba4003ab?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;}
+.hero h1{font-size:60px;font-weight:800;margin-bottom:20px;}
+.hero p{color:#ccc;font-size:20px;margin-bottom:40px;max-width:700px;}
+.btn{padding:15px 35px;background:#00e0ff;border:none;border-radius:30px;font-weight:600;cursor:pointer;transition:0.3s;}
+.btn:hover{background:#00b8d4;transform:translateY(-3px);}
+.section{padding:120px 8%;text-align:center;}
+.section h2{font-size:42px;margin-bottom:60px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;}
+.card{background:#121a2b;padding:30px;border-radius:20px;transition:0.4s;}
+.card:hover{transform:translateY(-10px);box-shadow:0 20px 40px rgba(0,224,255,0.2);}
+.card img{width:100%;border-radius:15px;margin-bottom:20px;}
+.stats{display:flex;justify-content:space-around;flex-wrap:wrap;gap:40px;}
+.stat{font-size:40px;font-weight:800;color:#00e0ff;}
+.stat-label{font-size:18px;color:#bbb;}
+.contact-box{background:#121a2b;padding:40px;border-radius:20px;max-width:700px;margin:auto;text-align:left;line-height:1.8;}
+.contact-box strong{color:#00e0ff;}
+.cta{background:linear-gradient(45deg,#00e0ff,#0066ff);padding:100px 20px;text-align:center;}
+footer{background:#060a14;padding:40px;text-align:center;color:#888;font-size:14px;}
+
+/* Drone animation */
+#map{background:#0f1523;border-radius:20px;height:300px;position:relative;overflow:hidden;margin-top:40px;}
+.drone{width:50px;height:50px;background:url('https://cdn-icons-png.flaticon.com/512/744/744920.png') no-repeat center/contain;position:absolute;top:240px;left:10px;transition:left 4s linear, top 4s linear;}
+iframe{border:none;border-radius:20px;width:100%;height:500px;}
+
+/* Popup message */
+#popupMessage{display:none;position:fixed;top:20%;left:50%;transform:translateX(-50%);background:#00e0ff;color:#0a0f1c;padding:20px 30px;border-radius:15px;font-weight:700;z-index:10000;box-shadow:0 0 20px #00e0ff;}
+
+/* Responsive adjustments */
+@media (max-width:1024px){
+.hero h1{font-size:48px;}
+.hero p{font-size:18px;}
+.section h2{font-size:36px;}
+.stat{font-size:32px;}
+}
+@media (max-width:768px){
+.hero h1{font-size:36px;}
+.hero p{font-size:16px;}
+.btn{padding:12px 28px;}
+.section{padding:80px 5%;}
+iframe{height:450px;}
+.stat{font-size:28px;}
+}
+@media (max-width:480px){
+.hero h1{font-size:28px;}
+.hero p{font-size:14px;}
+.btn{padding:10px 20px;}
+.section{padding:60px 4%;}
+iframe{height:400px;}
+.stats{flex-direction:column;gap:20px;}
+.stat{font-size:24px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">DronesTaxi</div>
+<nav>
+<a href="#fleet">Fleet</a>
+<a href="#how">How It Works</a>
+<a href="#safety">Safety</a>
+<a href="#waitlist">Waitlist</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Global Urban Air Mobility</h1>
+<p>Book autonomous luxury drone taxis worldwide. Fast, electric, and powered by AI navigation systems.</p>
+<button class="btn" onclick="startDroneDemo()">Reserve Your Drone Taxi</button>
+</section>
+
+<section class="section" id="fleet">
+<h2>Our Premium Fleet</h2>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?q=80&w=2070&auto=format&fit=crop">
+<h3>DTX Urban</h3>
+<p>2 Passenger | 120km Range | Fully Autonomous</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1527979809431-7b5e0f8c6cde?q=80&w=2070&auto=format&fit=crop">
+<h3>DTX Executive</h3>
+<p>Luxury Interior | AI Navigation | Silent Propulsion</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=2070&auto=format&fit=crop">
+<h3>DTX Cargo</h3>
+<p>Autonomous Logistics | Smart Routing | Sustainable Delivery</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="how">
+<h2>How It Works</h2>
+<div class="grid">
+<div class="card"><h3>1. Book</h3><p>Select route and time instantly.</p></div>
+<div class="card"><h3>2. Fly</h3><p>AI autopilot handles optimized routing.</p></div>
+<div class="card"><h3>3. Arrive</h3><p>Reach 5x faster than ground traffic.</p></div>
+</div>
+</section>
+
+<section class="section" id="safety">
+<h2>Safety & Technology</h2>
+<div class="stats">
+<div><div class="stat">100%</div><div class="stat-label">Electric</div></div>
+<div><div class="stat">AI</div><div class="stat-label">Autonomous System</div></div>
+<div><div class="stat">24/7</div><div class="stat-label">Monitoring</div></div>
+<div><div class="stat">Zero</div><div class="stat-label">Emissions</div></div>
+</div>
+</section>
+
+<section class="section" id="demo">
+<h2>Drone Flight Demo</h2>
+<p>Click "Reserve Your Drone Taxi" to watch a simulated flight across the city.</p>
+<div id="map">
+<div class="drone" id="drone"></div>
+</div>
+</section>
+
+<section class="section" id="waitlist">
+<h2>Join Our Waitlist</h2>
+<p style="max-width:700px;margin:auto;color:#bbb;font-size:18px;">Sign up to get early access or investor updates.</p>
+<br>
+
+<!-- Embedded Google Form -->
+<iframe id="waitlistForm" src="https://docs.google.com/forms/d/e/1FAIpQLSdVL14Tz5WOz277PVn8OnekYfZT9bdDLtgw4ljd8iNh_Eii9w/viewform?embedded=true"></iframe>
+
+<!-- Popup message -->
+<div id="popupMessage">Thank you! Your response is saved. Our team will contact you soon.</div>
+</section>
+
+<section class="section" id="contact">
+<h2>Contact Us</h2>
+<div class="contact-box">
+<p><strong>Founder:</strong> Raja</p>
+<p><strong>Mobile:</strong> +91 6374583773</p>
+<p><strong>Email:</strong> raja@croisindia.com</p>
+<p><strong>Office:</strong> Noida, India</p>
+</div>
+</section>
+
+<section class="cta">
+<h2>Ready to Experience the Future?</h2>
+<br>
+<button class="btn" onclick="startDroneDemo()">Reserve Your Drone Taxi</button>
+</section>
+
+<footer>
+© 2026 DronesTaxi.com | Urban Air Mobility Platform<br>
+Founder: Raja | Noida, IN | raja@croisindia.com
+</footer>
+
+<script>
+function startDroneDemo() {
+    const drone = document.getElementById("drone");
+    drone.style.transition = "left 5s linear, top 5s linear";
+    drone.style.left = "80%";
+    drone.style.top = "20px";
+    setTimeout(()=>{drone.style.left="10px";drone.style.top="240px";},5000);
+}
+
+// Popup for form submission
+const popup = document.getElementById("popupMessage");
+const formIframe = document.getElementById("waitlistForm");
+
+formIframe.addEventListener("load", () => {
+    try {
+        const iframeDoc = formIframe.contentDocument || formIframe.contentWindow.document;
+        const submitBtn = iframeDoc.querySelector('div[role="button"][aria-label="Submit"]');
+        if(submitBtn){
+            submitBtn.addEventListener("click", function(){
+                popup.style.display = "block";
+                setTimeout(()=>{popup.style.display = "none";},5000);
+            });
+        }
+    } catch(e){
+        // fallback for cross-origin iframe
+        formIframe.addEventListener("click", function(){
+            popup.style.display = "block";
+            setTimeout(()=>{popup.style.display = "none";},5000);
+        });
+    }
+});
+</script>
+
+</body>
+</html>
